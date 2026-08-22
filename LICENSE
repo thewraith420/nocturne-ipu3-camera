@@ -1,0 +1,28 @@
+nocturne-ipu3-camera — licensing
+=================================
+
+This repository contains patches derived from other projects plus original
+documentation. Different parts carry different licenses.
+
+1. Kernel patches — kernel/*.patch
+   These are modifications to the Linux kernel and are licensed under the same
+   terms as the code they modify:
+     SPDX-License-Identifier: GPL-2.0-only
+   See https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+2. libcamera patch — userspace/libcamera-nocturne-ipu3.patch
+   This modifies libcamera and follows libcamera's licensing for the files it
+   touches (libcamera core is LGPL-2.1-or-later; some IPA files are BSD/other —
+   each modified file retains its original SPDX header):
+     SPDX-License-Identifier: LGPL-2.1-or-later
+   See https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+
+3. Documentation — README.md, kernel/README.md, userspace/README.md, docs/*
+   Original prose written for this repository:
+     SPDX-License-Identifier: CC-BY-4.0
+   See https://creativecommons.org/licenses/by/4.0/
+
+The patches are provided in the hope that they are useful, WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+PURPOSE. Applying kernel changes that affect DMA/IOMMU behavior can, if done
+incorrectly, hang or destabilize a machine — see docs/ before use.
